@@ -1,8 +1,51 @@
-# Medical Appointment System
+# 🩺 Medical Appointment System API
 
-A RESTful backend API for a medical appointment system, built with Node.js, TypeScript, Express.js, and MongoDB.
+A RESTful backend API for managing medical appointments between patients and doctors.
 
-## Technologies
+The system allows patients to book and manage appointments, doctors to manage their profiles and schedules, and administrators to oversee doctors and appointments.
+
+## ✨ Features
+
+* User registration and login
+* Password hashing with bcrypt
+* JWT-based authentication
+* Role-based authorization
+* Patient appointment management
+* Doctor profile management
+* Doctor schedule management
+* Appointment status management
+* Doctor and specialty search
+* Appointment filtering
+* MongoDB database integration using Mongoose
+* Swagger API documentation
+* Centralized error handling
+
+## 👥 User Roles
+
+### Patient
+
+* Register and login
+* View doctors
+* View doctor schedules
+* Book appointments
+* View appointment history
+* Cancel appointments before the scheduled time
+
+### Doctor
+
+* Register and login
+* Create and update professional profile
+* Manage personal schedules
+* View appointments
+* Confirm, complete, or cancel appointments
+
+### Admin
+
+* Manage doctors
+* View all appointments
+* Remove inactive doctors
+
+## 🛠️ Tech Stack
 
 * Node.js
 * TypeScript
@@ -12,20 +55,9 @@ A RESTful backend API for a medical appointment system, built with Node.js, Type
 * JWT
 * bcrypt
 * Swagger
+* dotenv
 
-## Features
-
-* User registration and login
-* JWT authentication
-* Role-based authorization
-* Patient, Doctor, and Admin roles
-* Doctor schedule management
-* Doctor profile management
-* Appointment management
-* MongoDB database integration
-* Swagger API documentation
-
-## Project Structure
+## 📁 Project Structure
 
 ```text
 src/
@@ -59,81 +91,109 @@ src/
 └── server.ts
 ```
 
-## Installation
+## 🚀 Getting Started
 
-Clone the repository:
-
-```bash
-git clone https://github.com/ayacode12334/medical-appointment-system.git
-```
-
-Navigate to the project:
+### 1. Clone the repository
 
 ```bash
+git clone YOUR_REPOSITORY_URL
 cd medical-appointment-system
 ```
 
-Install dependencies:
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-## Environment Variables
+### 3. Configure environment variables
 
-Create a `.env` file in the root directory and add your own configuration:
+Create a `.env` file in the project root:
 
 ```env
-PORT=3002
+PORT=3000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 ```
 
-Do not upload the `.env` file to GitHub.
+Do not commit the `.env` file to GitHub.
 
-## Running the Project
-
-Start the development server:
+### 4. Run the development server
 
 ```bash
 npm run dev
 ```
 
-Build the project:
-
-```bash
-npm run build
-```
-
-Start the production build:
-
-```bash
-npm start
-```
-
-## API Documentation
-
-When the server is running, Swagger documentation is available at:
+The API will run locally on:
 
 ```text
-http://localhost:3002/api-docs
+http://localhost:3000
 ```
 
-## Database Models
+## 📚 API Documentation
 
-The system includes the following main models:
+Swagger UI is available at:
 
-* User
-* Appointment
-* Schedule
-* DoctorProfile
+```text
+http://localhost:3000/api-docs
+```
 
-## Authentication & Authorization
+## 🔐 Authentication
 
-The API uses JWT for authentication and bcrypt for password hashing.
+Protected endpoints require a JWT token in the request header:
 
-Access to protected operations is controlled using authentication and role-based authorization middleware.
+```text
+Authorization: Bearer YOUR_TOKEN
+```
 
-## GitHub Repository
+## 📌 Main API Endpoints
 
-https://github.com/ayacode12334/medical-appointment-system
+### Authentication
+
+```text
+POST /auth/register
+POST /auth/login
+```
+
+### Doctors
+
+```text
+GET    /doctors
+PUT    /doctors/profile
+DELETE /doctors/:id
+```
+
+### Schedules
+
+```text
+POST   /schedules
+GET    /schedules
+PUT    /schedules/:id
+DELETE /schedules/:id
+```
+
+### Appointments
+
+```text
+POST  /appointments
+GET   /appointments/my
+GET   /appointments/doctor
+GET   /appointments/all
+PATCH /appointments/:id/cancel
+PATCH /appointments/:id/status
+```
+
+## 📋 Business Rules
+
+* Patients can only book appointments for future dates.
+* A patient cannot book the same doctor and time slot twice.
+* Doctors can only manage their own schedules.
+* Patients can only cancel their own appointments before the scheduled time.
+* Completed appointments cannot be cancelled or edited.
+* Doctors can manage the status of their own appointments.
+* Only administrators can manage doctors and view all appointments.
+
+## 🧪 Testing
+
+The API can be tested using Swagger UI or an API client such as Postman.
+
