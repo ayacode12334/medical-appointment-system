@@ -1,0 +1,9 @@
+POST http://localhost:3001/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Aya Test",
+  "email": "aya@test.com",
+  "password": "Test123456",
+  "role": "Patient"
+}
