@@ -1,49 +1,139 @@
-# Project Templates — General Guide
+# Medical Appointment System
 
-These are **starter templates**. Each one has **no solution/business logic implemented** —
-only folder structure, base config files, and empty functions for you to fill in.
+A RESTful backend API for a medical appointment system, built with Node.js, TypeScript, Express.js, and MongoDB.
 
-Pick a template below, download or clone it, and follow the setup steps.
+## Technologies
 
----
+* Node.js
+* TypeScript
+* Express.js
+* MongoDB
+* Mongoose
+* JWT
+* bcrypt
+* Swagger
 
-## Download Available Templates
+## Features
 
+* User registration and login
+* JWT authentication
+* Role-based authorization
+* Patient, Doctor, and Admin roles
+* Doctor schedule management
+* Doctor profile management
+* Appointment management
+* MongoDB database integration
+* Swagger API documentation
 
-- [**Download Freelance Project Template**](https://github.com/backend-testt/crew-project-template/tree/main/freelance-project-template)
-- [**Download Gym Project Template**](https://github.com/backend-testt/crew-project-template/tree/main/gym-project-template)
-- [**Download Housing Project Template**](https://github.com/backend-testt/crew-project-template/tree/main/housing-project-template)
-- [**Download Medical Project Template**](https://github.com/backend-testt/crew-project-template/tree/main/medical-project-template)
-- [**Download Movie Project Template**]([https://github.com/backend-testt/crew-project-template/tree/main/movie-project-template)
+## Project Structure
 
+```text
+src/
+├── config/
+│   ├── db.ts
+│   └── swagger.ts
+│
+├── controllers/
+│   ├── appointment.controller.ts
+│   ├── auth.controller.ts
+│   ├── doctorProfile.controller.ts
+│   └── schedule.controller.ts
+│
+├── middlewares/
+│   ├── auth.middleware.ts
+│   ├── errorHandler.middleware.ts
+│   └── role.middleware.ts
+│
+├── models/
+│   ├── appointment.model.ts
+│   ├── doctorProfile.model.ts
+│   ├── schedule.model.ts
+│   └── user.model.ts
+│
+├── routes/
+│   ├── appointment.router.ts
+│   ├── auth.router.ts
+│   ├── doctorProfile.router.ts
+│   └── schedule.router.ts
+│
+└── server.ts
+```
 
----
+## Installation
 
-## Setup Steps (same for every template)
+Clone the repository:
 
-1. **Download or clone** the template you want to work on.
-   ```bash
-   git clone <repo-or-zip-link>
-   ```
-2. **Enter the project folder.**
-   ```bash
-   cd <project-folder-name>
-   ```
-3. **Install dependencies** — this is the only setup command needed.
-   ```bash
-   npm install
-   ```
-4. Check the `.env` file and fill in your own values (DB connection, secrets, port, etc).
-5. Run the project:
-   ```bash
-   npm run dev
-   ```
-6. Open the project's own `.md` file (e.g. `freelance.md`, `gym.md`, `housing.md`, `medical.md`) inside its folder — that file explains the structure and lists what needs to be built.
+```bash
+git clone https://github.com/ayacode12334/medical-appointment-system.git
+```
 
----
+Navigate to the project:
 
-## Note
+```bash
+cd medical-appointment-system
+```
 
-Everything in these templates is just a starting point to help you move faster.
-If you want to **change, delete, rename, or restructure any file or folder — go ahead**.
-Nothing here is fixed or required to stay as-is.
+Install dependencies:
+
+```bash
+npm install
+```
+
+## Environment Variables
+
+Create a `.env` file in the root directory and add your own configuration:
+
+```env
+PORT=3002
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+```
+
+Do not upload the `.env` file to GitHub.
+
+## Running the Project
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build the project:
+
+```bash
+npm run build
+```
+
+Start the production build:
+
+```bash
+npm start
+```
+
+## API Documentation
+
+When the server is running, Swagger documentation is available at:
+
+```text
+http://localhost:3002/api-docs
+```
+
+## Database Models
+
+The system includes the following main models:
+
+* User
+* Appointment
+* Schedule
+* DoctorProfile
+
+## Authentication & Authorization
+
+The API uses JWT for authentication and bcrypt for password hashing.
+
+Access to protected operations is controlled using authentication and role-based authorization middleware.
+
+## GitHub Repository
+
+https://github.com/ayacode12334/medical-appointment-system
